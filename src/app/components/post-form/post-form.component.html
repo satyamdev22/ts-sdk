@@ -1,0 +1,73 @@
+<div class="form-container">
+  <div class="form-card">
+    <h1>{{ isEditMode ? 'Edit Post' : 'Create New Post' }}</h1>
+
+    @if (loading && isEditMode) {
+      <div class="loading">Loading post...</div>
+    }
+
+    @if (error) {
+      <div class="error">{{ error }}</div>
+    }
+
+    <form [formGroup]="postForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="title">Title</label>
+        <input
+          id="title"
+          type="text"
+          formControlName="title"
+          class="form-control"
+          placeholder="Enter post title"
+        />
+        @if (postForm.get('title')?.invalid && postForm.get('title')?.touched) {
+          <div class="error-text">
+            Title is required and must be at least 3 characters
+          </div>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="body">Body</label>
+        <textarea
+          id="body"
+          formControlName="body"
+          class="form-control"
+          rows="6"
+          placeholder="Enter post content"
+        ></textarea>
+        @if (postForm.get('body')?.invalid && postForm.get('body')?.touched) {
+          <div class="error-text">
+            Body is required and must be at least 10 characters
+          </div>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="userId">User ID</label>
+        <input
+          id="userId"
+          type="number"
+          formControlName="userId"
+          class="form-control"
+          min="1"
+        />
+        @if (postForm.get('userId')?.invalid && postForm.get('userId')?.touched) {
+          <div class="error-text">
+            User ID is required and must be at least 1
+          </div>
+        }
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn btn-secondary" (click)="cancel()" [disabled]="loading">
+          Cancel
+        </button>
+        <button type="submit" class="btn btn-primary" [disabled]="postForm.invalid || loading">
+          {{ loading ? 'Saving...' : (isEditMode ? 'Update' : 'Create') }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
